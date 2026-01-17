@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Expense Tracker</title>
+</head>
+<body>
+    <h2>Personal Expense Tracker</h2>
+
+    <form method="POST" action="/add">
+        <input name="expense_title" placeholder="Expense title" required>
+        <input name="amount" type="number" placeholder="Amount" required>
+
+        <select name="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Other</option>
+        </select>
+
+        <button>Add Expense</button>
+    </form>
+
+    <h3>Expenses</h3>
+    <ul>
+        {% for e in expenses %}
+            <li>{{ e[1] }} | ₹{{ e[2] }} | {{ e[3] }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
